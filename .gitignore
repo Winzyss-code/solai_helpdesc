@@ -1,0 +1,68 @@
+# ------------------
+#  PYTHON PROJECT
+# ------------------
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Databases
+*.db
+*.sqlite
+*.sqlite3
+
+# FAISS / vector index files
+*.faiss
+*.index
+data faiss/
+
+# ------------------
+#  NODE / VITE FRONTEND
+# ------------------
+node_modules/
+dist/
+build/
+out/
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# ------------------
+#  AI MODELS (VERY LARGE)
+# ------------------
+models/
+*.gguf
+*.bin
+*.pt
+*.safetensors
+*.onnx
+
+# ------------------
+#  DOCKER
+# ------------------
+# (ignore local build cache, not needed in repo)
+**/.dockerignore
+
+# ------------------
+#  IDE / OS FILES
+# ------------------
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# ------------------
+#  OTHER LARGE FILES
+# ------------------
+*.zip
+*.rar
+*.7z
+*.mp4
+*.mov
+*.avi

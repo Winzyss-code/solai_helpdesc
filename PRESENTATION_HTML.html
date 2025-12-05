@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Help Desk - Техническая Презентация</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+            padding: 20px;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        .header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+        .content {
+            padding: 40px;
+        }
+        .section {
+            margin-bottom: 40px;
+            padding: 30px;
+            background: #f8f9fa;
+            border-radius: 15px;
+            border-left: 5px solid #667eea;
+        }
+        .section h2 {
+            color: #667eea;
+            font-size: 1.8em;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .problem-solution {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-top: 20px;
+        }
+        .problem, .solution {
+            padding: 20px;
+            border-radius: 10px;
+        }
+        .problem {
+            background: #fee;
+            border-left: 4px solid #e74c3c;
+        }
+        .solution {
+            background: #efe;
+            border-left: 4px solid #27ae60;
+        }
+        .problem h3, .solution h3 {
+            margin-bottom: 15px;
+            font-size: 1.3em;
+        }
+        .problem ul, .solution ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        .problem li, .solution li {
+            padding: 8px 0;
+            padding-left: 25px;
+            position: relative;
+        }
+        .problem li:before {
+            content: "❌";
+            position: absolute;
+            left: 0;
+        }
+        .solution li:before {
+            content: "✅";
+            position: absolute;
+            left: 0;
+        }
+        .tech-stack {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-top: 20px;
+        }
+        .stack-column h3 {
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 1.4em;
+        }
+        .stack-column ul {
+            list-style: none;
+        }
+        .stack-column li {
+            padding: 10px;
+            margin: 5px 0;
+            background: white;
+            border-radius: 8px;
+            border-left: 3px solid #667eea;
+        }
+        .architecture {
+            background: #f0f4ff;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            font-family: 'Courier New', monospace;
+            margin-top: 20px;
+        }
+        .architecture pre {
+            background: #1e1e1e;
+            color: #d4d4d4;
+            padding: 20px;
+            border-radius: 10px;
+            overflow-x: auto;
+            text-align: left;
+        }
+        .results {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin-top: 20px;
+        }
+        .metric {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .metric-value {
+            font-size: 2.5em;
+            font-weight: bold;
+            color: #667eea;
+            margin: 10px 0;
+        }
+        .metric-label {
+            color: #666;
+            font-size: 1.1em;
+        }
+        .badge {
+            display: inline-block;
+            padding: 5px 15px;
+            background: #667eea;
+            color: white;
+            border-radius: 20px;
+            font-size: 0.9em;
+            margin: 5px;
+        }
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            .container {
+                box-shadow: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🤖 AI Help Desk</h1>
+            <p>Автоматизированная система поддержки с AI</p>
+        </div>
+        
+        <div class="content">
+            <!-- Проблема-Решение -->
+            <div class="section">
+                <h2>🎯 Проблема → Решение</h2>
+                <div class="problem-solution">
+                    <div class="problem">
+                        <h3>Проблема</h3>
+                        <ul>
+                            <li>Ручная обработка заявок</li>
+                            <li>Медленное время отклика</li>
+                            <li>Высокая нагрузка на операторов</li>
+                            <li>Многоязычность (kk/ru/en)</li>
+                            <li>До 50% заявок можно автоматизировать</li>
+                        </ul>
+                    </div>
+                    <div class="solution">
+                        <h3>Решение</h3>
+                        <ul>
+                            <li>Автоматическая классификация заявок</li>
+                            <li>Авто-разрешение ~50% через RAG</li>
+                            <li>Умная маршрутизация на основе AI</li>
+                            <li>Полная поддержка kk/ru/en</li>
+                            <li>Мониторинг в реальном времени</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Технический Стек -->
+            <div class="section">
+                <h2>🛠️ Технический Стек</h2>
+                <div class="tech-stack">
+                    <div class="stack-column">
+                        <h3>Backend</h3>
+                        <ul>
+                            <li><strong>FastAPI</strong> (Python 3.11) - REST API</li>
+                            <li><strong>SQLModel</strong> - ORM</li>
+                            <li><strong>PostgreSQL</strong> - база данных</li>
+                            <li><strong>Redis + RQ</strong> - очередь задач</li>
+                            <li><strong>FAISS</strong> - векторный поиск (RAG)</li>
+                            <li><strong>Llama.cpp</strong> - локальные AI модели</li>
+                            <li><strong>Sentence Transformers</strong> - эмбеддинги</li>
+                        </ul>
+                    </div>
+                    <div class="stack-column">
+                        <h3>Frontend</h3>
+                        <ul>
+                            <li><strong>React 18</strong> + <strong>TypeScript</strong></li>
+                            <li><strong>Vite</strong> - сборка</li>
+                            <li><strong>TailwindCSS</strong> - стили</li>
+                            <li><strong>React Router</strong> - навигация</li>
+                            <li><strong>Chart.js</strong> - графики</li>
+                            <li><strong>Многоязычность</strong> (kk/ru/en)</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Архитектура -->
+            <div class="section">
+                <h2>🏗️ Архитектура</h2>
+                <div class="architecture">
+                    <pre>
+Frontend (React) ──┐
+                   │
+                   ├──▶ FastAPI ──▶ PostgreSQL
+                   │         │
+                   │         ├──▶ Redis Queue
+                   │         │         │
+                   │         │         └──▶ RQ Worker
+                   │         │                   │
+                   │         │                   ├──▶ AI Models (Llama.cpp)
+                   │         │                   │
+                   │         │                   └──▶ FAISS Index (RAG)
+                   │         │
+                   │         └──▶ API Endpoints
+                   │
+Поток: Заявка → Классификация → RAG поиск → Авто-разрешение
+                    </pre>
+                </div>
+            </div>
+
+            <!-- AI Модели -->
+            <div class="section">
+                <h2>🤖 AI Модели</h2>
+                <div style="margin-top: 20px;">
+                    <p><strong>Классификация:</strong> <span class="badge">TinyLlama 1.1B</span> <span class="badge">Qwen 2.5-1.5B</span> (GGUF q4_0/q8_0)</p>
+                    <p><strong>Генерация:</strong> <span class="badge">TinyLlama 1.1B</span> <span class="badge">Llama 3.1 3B</span></p>
+                    <p><strong>Эмбеддинги:</strong> <span class="badge">BGE-small-en-v1.5</span></p>
+                    <p style="margin-top: 15px; color: #666;">
+                        <strong>Особенности:</strong> Квантованные модели, работают на CPU, оптимизированы для 8GB RAM, локальное выполнение
+                    </p>
+                </div>
+            </div>
+
+            <!-- Результаты -->
+            <div class="section">
+                <h2>📊 Результаты</h2>
+                <div class="results">
+                    <div class="metric">
+                        <div class="metric-value">~50%</div>
+                        <div class="metric-label">Авто-разрешение заявок</div>
+                    </div>
+                    <div class="metric">
+                        <div class="metric-value">85%+</div>
+                        <div class="metric-label">Точность классификации</div>
+                    </div>
+                    <div class="metric">
+                        <div class="metric-value">&lt; 1 мин</div>
+                        <div class="metric-label">Время отклика</div>
+                    </div>
+                    <div class="metric">
+                        <div class="metric-value">50%</div>
+                        <div class="metric-label">Снижение нагрузки</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Развертывание -->
+            <div class="section">
+                <h2>🚀 Развертывание</h2>
+                <div style="margin-top: 20px;">
+                    <p><strong>Docker Compose:</strong> PostgreSQL + Redis + Backend + Frontend + Worker</p>
+                    <p><strong>Порты:</strong> Backend (8000), Frontend (5173), PostgreSQL (5432), Redis (6379)</p>
+                    <p><strong>Режимы:</strong> CPU (для слабых ПК), GPU (опционально)</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
+

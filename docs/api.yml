@@ -1,0 +1,169 @@
+openapi: 3.0.0
+info:
+  title: AI Help Desk API
+  version: "1.0.0"
+servers:
+  - url: http://localhost:8000
+paths:
+  /tickets:
+    post:
+      summary: Create ticket
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TicketCreate'
+      responses:
+        '200':
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Ticket'
+    get:
+      summary: List tickets
+      parameters:
+        - in: query
+          name: status
+          schema:
+            type: string
+        - in: query
+          name: department
+          schema:
+            type: string
+        - in: query
+          name: language
+          schema:
+            type: string
+      responses:
+        '200':
+          description: List
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  total:
+                    type: integer
+                  items:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Ticket'
+  /tickets/{id}:
+    get:
+      summary: Get ticket
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Ticket
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Ticket'
+  /ai/classify:
+    post:
+      summary: Classify text
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TextRequest'
+      responses:
+        '200':
+          description: Classification
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ClassifyResponse'
+  /ai/summary:
+    post:
+      summary: Summarize text
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TextRequest'
+      responses:
+        '200':
+          description: Summary
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SummaryResponse'
+  /ai/resolve:
+    post:
+      summary: Resolve via RAG
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TextRequest'
+      responses:
+        '200':
+          description: RAG answer
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ResolveResponse'
+components:
+  schemas:
+    TicketCreate:
+      type: object
+      properties:
+        title:
+          type: string
+        description:
+          type: string
+    Ticket:
+      type: object
+      properties:
+        id:
+          type: integer
+        title:
+          type: string
+        description:
+          type: string
+        status:
+          type: string
+    TextRequest:
+      type: object
+      properties:
+        text:
+          type: string
+    ClassifyResponse:
+      type: object
+      properties:
+        category:
+          type: string
+        priority:
+          type: string
+        department:
+          type: string
+        confidence:
+          type: number
+    SummaryResponse:
+      type: object
+      properties:
+        summary:
+          type: string
+    ResolveResponse:
+      type: object
+      properties:
+        answer:
+          type: string
+        confidence:
+          type: number
+        sources:
+          type: array
+          items:
+            type: string
+
+
+
+
